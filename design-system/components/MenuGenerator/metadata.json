@@ -1,0 +1,24 @@
+{
+  "name": "MenuGenerator",
+  "tier": "organism",
+  "status": "active",
+  "figma": null,
+  "code": {
+    "component": "src/components/MenuGenerator/MenuGenerator.tsx",
+    "styles": "src/components/MenuGenerator/MenuGenerator.css",
+    "rootClass": ".menu-generator-container"
+  },
+  "props": {},
+  "states": ["idle", "animating (.generated-words.animating)", "hidden", "generating"],
+  "tokens": {
+    "container": "max-width 520px, padding 2rem, radius 10px, shadow 0 0 10px rgba(0,0,0,0.1)",
+    "title": "Matemasie 2.5rem, gradiente animado #FFD700→#FFA500→#FF4500 (10s)",
+    "phrase": "Sacramento 2rem",
+    "generateBtn": "Passion One 36px, #FFA12B, sombra 3D inset/10px #915100, active #F78900",
+    "textWords": "Anonymous Pro 14px (⚠️ fuente no importada)",
+    "resetBtn": "#f44336"
+  },
+  "usedIn": ["src/views/Home/Home.tsx"],
+  "notes": "Usa Button internamente; es la pieza más decorativa del sistema y desvía varios tokens (radios 5px, sombra 3D, fuentes one-off)",
+  "related": ["Button"]
+}

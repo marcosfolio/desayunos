@@ -1,0 +1,32 @@
+{
+  "name": "Switch",
+  "tier": "atom",
+  "status": "orphan",
+  "figma": null,
+  "code": {
+    "component": "src/components/Switch/Switch.tsx",
+    "styles": "src/components/Switch/Switch.css",
+    "rootClass": ".switch",
+    "tests": "src/components/Switch/Switch.test.tsx"
+  },
+  "props": {
+    "checked": "boolean — requerido",
+    "onChange": "(checked: boolean) => void",
+    "label": "string — texto visible junto al switch",
+    "disabled": "boolean = false",
+    "aria-label": "string — fallback accesible si no hay label"
+  },
+  "states": ["off", "on", "disabled"],
+  "tokens": {
+    "trackOff": "#cccccc",
+    "trackOn": "#4CAF50 → color-action-primary",
+    "knob": "#ffffff, 26px, translateX 26px",
+    "size": "60×34px",
+    "radius": "34px → radius-full",
+    "transition": "0.4s",
+    "disabled": "opacity 0.6"
+  },
+  "usedIn": [],
+  "notes": "Existe y tiene tests pero ninguna vista lo usa todavía",
+  "related": ["SelectInput"]
+}

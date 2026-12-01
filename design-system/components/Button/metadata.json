@@ -1,0 +1,31 @@
+{
+  "name": "Button",
+  "tier": "atom",
+  "status": "active",
+  "figma": null,
+  "code": {
+    "component": "src/components/Button/Button.tsx",
+    "styles": "src/components/Button/Button.css",
+    "rootClass": ".button",
+    "tests": "src/components/Button/Button.test.tsx"
+  },
+  "props": {
+    "onClick": "() => void — requerido",
+    "text": "string — requerido",
+    "disabled": "boolean = false",
+    "icon": "ReactNode — opcional, se renderiza tras el texto en .button-icon",
+    "className": "string — se concatena a .button"
+  },
+  "states": ["default", "hover", "disabled"],
+  "tokens": {
+    "background": "#4CAF50 → color-action-primary",
+    "backgroundHover": "#45a049 → color-action-primary-hover",
+    "backgroundDisabled": "#cccccc",
+    "text": "#ffffff",
+    "radius": "4px → radius-sm",
+    "padding": "0.75rem 1rem",
+    "transition": "background-color 0.3s"
+  },
+  "usedIn": ["src/components/MenuGenerator/MenuGenerator.tsx"],
+  "related": ["LinkButton", "FilterButton"]
+}

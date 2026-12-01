@@ -1,0 +1,30 @@
+{
+  "name": "Table",
+  "tier": "atom",
+  "status": "active",
+  "figma": null,
+  "code": {
+    "component": "src/components/Table/Table.tsx",
+    "styles": "src/components/Table/Table.css",
+    "rootClass": ".table"
+  },
+  "props": {
+    "headers": "string[] — requerido",
+    "rows": "TableRow[] — { cells: ReactNode[]; type?: 'regular'|'success'|'warning'|'danger' }",
+    "className": "string — envuelve a la tabla"
+  },
+  "states": ["regular", "success", "warning", "danger"],
+  "tokens": {
+    "fontSize": "0.9rem (0.8rem ≤768px)",
+    "headerColor": "var(--main-text-color)",
+    "cellColor": "#333",
+    "divider": "1px solid #ddd",
+    "success": "#28a745 → color-success",
+    "warning": "#dc3545 (⚠️ rojo, no naranja)",
+    "cellPadding": "8px (6px ≤768px)",
+    "layout": "fixed; col1 60% / col2 40% (50/50 en móvil)"
+  },
+  "usedIn": ["src/views/Shopping/Shopping.tsx", "src/views/MenuComposer/MenuComposer.tsx"],
+  "notes": "La fila 'danger' existe en el tipo TableRow pero Table.css no define color para .danger; nutrition-table (CSS de vista) sí lo tiene con #ff3333",
+  "related": ["ProductCard"]
+}

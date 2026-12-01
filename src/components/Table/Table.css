@@ -10,7 +10,7 @@
 .table td {
     padding: 8px;
     text-align: left;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--color-border);
     word-wrap: break-word;
     overflow-wrap: break-word;
 }
@@ -32,7 +32,7 @@
 }
 
 .table td {
-    color: #333;
+    color: var(--color-text-body);
 }
 
 .table tr:last-child td {
@@ -40,11 +40,11 @@
 }
 
 .table tr.warning td {
-    color: #dc3545;
+    color: var(--color-danger);
 }
 
 .table tr.success td {
-    color: #28a745;
+    color: var(--color-success);
 }
 
 @media (max-width: 768px) {

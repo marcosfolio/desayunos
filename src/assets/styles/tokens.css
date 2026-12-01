@@ -1,0 +1,120 @@
+/* Design tokens — La Compra Healthy
+   Promovidos desde design-system/tokens/ (2026-12-01).
+   Ver design-system/ para decisiones, uso y gaps. */
+
+:root {
+    /* Texto */
+    --color-text-primary: #242424;
+    --color-text-body: #333333;
+    --color-text-muted: #666666;
+    --color-text-inverse: #ffffff;
+
+    /* Compatibilidad: variable heredada + trío RGB para rgba() */
+    --main-text-color: var(--color-text-primary);
+    --main-text-color-rgb: 36, 36, 36;
+
+    /* Superficies */
+    --color-surface-page: #f9f9f9;
+    --color-surface-card: #ffffff;
+    --color-surface-sunken: #f5f5f5;
+    --color-surface-chip: #f0f0f0;
+
+    /* Acción / marca */
+    --color-action-primary: #4CAF50;
+    --color-action-primary-hover: #45a049;
+    --color-action-secondary: #fbd570;
+    --color-action-secondary-hover: #f5c94d;
+    --color-action-playful: #FFA12B;
+    --color-action-playful-active: #F78900;
+    --color-action-playful-border: #94580b;
+    --color-action-playful-edge: #915100;
+    --color-action-playful-highlight: #FFE5C4;
+    --color-action-upload: #4285f4;
+    --color-action-upload-hover: #3367d6;
+    --color-action-upload-soft: rgba(66, 133, 244, 0.05);
+
+    /* Feedback */
+    --color-danger: #dc3545;
+    --color-danger-surface: #f8d7da;
+    --color-danger-strong: #f44336;
+    --color-danger-alt: #ff3333;
+    --color-success: #28a745;
+    --color-warning: #ff9933;
+
+    /* Paleta de nutrientes (semántica del dominio) */
+    --color-nutrient-protein: #f09c8e;
+    --color-nutrient-protein-border: #804646;
+    --color-nutrient-carbohydrate: #ceb470;
+    --color-nutrient-carbohydrate-border: #9f7d27;
+    --color-nutrient-vegetable: #90be6d;
+    --color-nutrient-vegetable-border: #43691d;
+    --color-nutrient-fat: #ffd166;
+    --color-nutrient-fat-border: #cc9933;
+
+    /* Acentos decorativos */
+    --color-accent-tag-bg: #efebfd;
+    --color-accent-tag-border: #c1befa;
+    --color-accent-tag-text: #3d3a79;
+    --color-gradient-1: #FFD700;
+    --color-gradient-2: #FFA500;
+    --color-gradient-3: #FF4500;
+    --color-cycle-blue: #2196F3;
+    --color-cycle-purple: #9C27B0;
+
+    /* Bordes */
+    --color-border: #dddddd;
+    --color-border-strong: #cccccc;
+    --color-border-soft: #eeeeee;
+    --color-ink: #000000;
+
+    /* Tipografía */
+    --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+    --font-display: 'Cooper', sans-serif;
+    --font-nav: 'Plus Jakarta Sans', sans-serif;
+    --font-decorative: 'Matemasie', sans-serif;
+    --font-script: 'Sacramento', cursive;
+    --font-impact: 'Passion One', cursive;
+    --font-mono: 'Anonymous Pro', monospace;
+    --font-code: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+
+    /* Radios */
+    --radius-xs: 4px;
+    --radius-sm: 5px;
+    --radius-md: 8px;
+    --radius-lg: 10px;
+    --radius-xl: 12px;
+    --radius-pill: 20px;
+    --radius-chip: 1rem;
+    --radius-tag: 50px;
+    --radius-round: 34px;
+    --radius-circle: 50%;
+
+    /* Elevación */
+    --elevation-1: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --elevation-2: 0 2px 8px rgba(0, 0, 0, 0.15);
+    --elevation-2-soft: 0 2px 10px rgba(0, 0, 0, 0.1);
+    --elevation-cta: 0 4px 4px #0003;
+    --elevation-tinted: 0 4px 8px #423ac524;
+    --elevation-glow: 0 0 10px rgba(0, 0, 0, 0.1);
+    --elevation-3d: inset 0 1px 0 #FFE5C4, 0 10px 0 #915100;
+    --elevation-3d-active: inset 0 1px 0 #FFE5C4, inset 0 -3px 0 #915100;
+
+    /* Capas */
+    --z-header: 100;
+    --z-header-overlay: 101;
+    --z-dropdown: 1000;
+
+    /* Espaciado — escala 4px para código nuevo (el CSS actual conserva literales) */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+}

@@ -1,0 +1,28 @@
+{
+  "name": "SelectInput",
+  "tier": "atom",
+  "status": "active",
+  "figma": null,
+  "code": {
+    "component": "src/components/SelectInput/SelectInput.tsx",
+    "styles": "src/components/SelectInput/SelectInput.css",
+    "rootClass": ".select-input",
+    "tests": "src/components/SelectInput/SelectInput.test.tsx"
+  },
+  "props": {
+    "value": "string — requerido",
+    "onChange": "(value: string) => void",
+    "options": "{ value: string; label: string }[]",
+    "className": "string"
+  },
+  "states": ["default", "focus"],
+  "tokens": {
+    "border": "1px solid #ccc (focus: #666)",
+    "radius": "4px → radius-sm",
+    "padding": "8px",
+    "background": "#ffffff"
+  },
+  "usedIn": ["src/views/Shopping/Shopping.tsx"],
+  "notes": "El select de ordenación en Shopping usa la clase .sort-select (estilo distinto: borde 2px oscuro, radius 8px), no este componente en todos los casos",
+  "related": ["FilterButton"]
+}

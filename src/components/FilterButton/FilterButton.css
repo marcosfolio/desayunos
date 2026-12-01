@@ -1,7 +1,7 @@
 .filter-button {
     padding: 0.5rem 1rem;
     border: 2px solid var(--main-text-color);
-    border-radius: 20px;
+    border-radius: var(--radius-pill);
     background: none;
     color: var(--main-text-color);
     font-weight: 600;
@@ -11,12 +11,12 @@
 
 .filter-button:hover {
     background-color: var(--main-text-color);
-    color: white;
+    color: var(--color-text-inverse);
 }
 
 .filter-button.active {
     background-color: var(--main-text-color);
-    color: white;
+    color: var(--color-text-inverse);
 }
 
 @media (max-width: 768px) {

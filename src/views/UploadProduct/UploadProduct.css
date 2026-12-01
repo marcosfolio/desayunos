@@ -7,19 +7,19 @@
 .upload-product-container h1 {
     text-align: center;
     margin-bottom: 2rem;
-    color: #333;
+    color: var(--color-text-body);
 }
 
 .upload-form {
-    background: white;
+    background: var(--color-surface-card);
     padding: 2rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border-radius: var(--radius-md);
+    box-shadow: var(--elevation-1);
 }
 
 .drag-drop-area {
-    border: 2px dashed #ccc;
-    border-radius: 8px;
+    border: 2px dashed var(--color-border-strong);
+    border-radius: var(--radius-md);
     padding: 2rem;
     text-align: center;
     margin-bottom: 2rem;
@@ -28,8 +28,8 @@
 }
 
 .drag-drop-area.drag-active {
-    border-color: #4285f4;
-    background-color: rgba(66, 133, 244, 0.05);
+    border-color: var(--color-action-upload);
+    background-color: var(--color-action-upload-soft);
 }
 
 .file-input {
@@ -37,12 +37,12 @@
 }
 
 .upload-prompt {
-    color: #666;
+    color: var(--color-text-muted);
 }
 
 .upload-prompt svg {
     margin-bottom: 1rem;
-    color: #4285f4;
+    color: var(--color-action-upload);
 }
 
 .image-preview {
@@ -58,7 +58,7 @@
 .form-group label {
     display: block;
     margin-bottom: 0.5rem;
-    color: #333;
+    color: var(--color-text-body);
     font-weight: 500;
 }
 
@@ -66,8 +66,8 @@
 .form-group select {
     width: 100%;
     padding: 0.75rem;
-    border: 1px solid #ddd;
-    border-radius: 4px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
     font-size: 1rem;
 }
 
@@ -87,7 +87,7 @@
 .nutrition-section {
     margin-top: 2rem;
     padding-top: 1rem;
-    border-top: 1px solid #eee;
+    border-top: 1px solid var(--color-border-soft);
 }
 
 .nutrition-grid {
@@ -99,23 +99,23 @@
 .nutrition-input label {
     display: block;
     margin-bottom: 0.5rem;
-    color: #333;
+    color: var(--color-text-body);
 }
 
 .nutrition-input input {
     width: 100%;
     padding: 0.75rem;
-    border: 1px solid #ddd;
-    border-radius: 4px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
 }
 
 .submit-button {
     width: 100%;
     padding: 1rem;
-    background-color: #4285f4;
-    color: white;
+    background-color: var(--color-action-upload);
+    color: var(--color-text-inverse);
     border: none;
-    border-radius: 4px;
+    border-radius: var(--radius-xs);
     font-size: 1rem;
     cursor: pointer;
     transition: background-color 0.2s;
@@ -123,18 +123,18 @@
 }
 
 .submit-button:hover {
-    background-color: #3367d6;
+    background-color: var(--color-action-upload-hover);
 }
 
 .submit-button:disabled {
-    background-color: #ccc;
+    background-color: var(--color-border-strong);
     cursor: not-allowed;
 }
 
 .error-message {
-    color: #dc3545;
-    background-color: #f8d7da;
+    color: var(--color-danger);
+    background-color: var(--color-danger-surface);
     padding: 1rem;
-    border-radius: 4px;
+    border-radius: var(--radius-xs);
     margin-bottom: 1rem;
 }

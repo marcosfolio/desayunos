@@ -1,13 +1,13 @@
 .select-input {
     padding: 8px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
-    background-color: white;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--color-surface-card);
     font-size: 1rem;
     cursor: pointer;
 }
 
 .select-input:focus {
     outline: none;
-    border-color: #666;
+    border-color: var(--color-text-muted);
 }

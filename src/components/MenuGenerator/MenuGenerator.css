@@ -5,18 +5,18 @@
     display: flex;
     flex-direction: column;
     text-align: center;
-    background-color: white;
+    background-color: var(--color-surface-card);
     padding: 2rem;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--elevation-glow);
 }
 
 .title {
-    font-family: "Matemasie", sans-serif;
+    font-family: var(--font-decorative);
     font-weight: 700;
     font-size: 2.5rem;
     margin-bottom: 1rem;
-    background: linear-gradient(270deg, #FFD700, #FFA500, #FF4500, #FFA500);
+    background: linear-gradient(270deg, var(--color-gradient-1), var(--color-gradient-2), var(--color-gradient-3), var(--color-gradient-2));
     background-size: 300% 300%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -26,7 +26,7 @@
 }
 
 .phrase-display {
-    font-family: 'Sacramento', cursive;
+    font-family: var(--font-script);
     font-size: 2rem;
     margin: 1rem 0;
     min-height: 3rem;
@@ -62,40 +62,40 @@
 
 .generate-btn {
     cursor: pointer;
-    color: white;
-    font-family: 'Passion One', cursive;
+    color: var(--color-text-inverse);
+    font-family: var(--font-impact);
     font-weight: 400;
     font-size: 36px;
     text-align: center;
     text-decoration: none;
-    background-color: #FFA12B;
+    background-color: var(--color-action-playful);
     display: block;
-    border-color: #94580b;
+    border-color: var(--color-action-playful-border);
     position: relative;
     padding: 20px 40px;
     margin: 0 auto;
 
     -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-    text-shadow: 0px 1px 0px #000;
-    filter: dropshadow(color=#000, offx=0px, offy=1px);
+    text-shadow: 0px 1px 0px var(--color-ink);
+    filter: dropshadow(color=var(--color-ink), offx=0px, offy=1px);
 
-    -webkit-box-shadow: inset 0 1px 0 #FFE5C4, 0 10px 0 #915100;
-    -moz-box-shadow: inset 0 1px 0 #FFE5C4, 0 10px 0 #915100;
-    box-shadow: inset 0 1px 0 #FFE5C4, 0 10px 0 #915100;
+    -webkit-box-shadow: var(--elevation-3d);
+    -moz-box-shadow: var(--elevation-3d);
+    box-shadow: var(--elevation-3d);
 
-    -webkit-border-radius: 5px;
-    -moz-border-radius: 5px;
-    border-radius: 5px;
+    -webkit-border-radius: var(--radius-sm);
+    -moz-border-radius: var(--radius-sm);
+    border-radius: var(--radius-sm);
 }
 
 .generate-btn:active {
     cursor: pointer;
     top: 10px;
-    background-color: #F78900;
+    background-color: var(--color-action-playful-active);
 
-    -webkit-box-shadow: inset 0 1px 0 #FFE5C4, inset 0 -3px 0 #915100;
-    -moz-box-shadow: inset 0 1px 0 #FFE5C4, inset 0 -3pxpx 0 #915100;
-    box-shadow: inset 0 1px 0 #FFE5C4, inset 0 -3px 0 #915100;
+    -webkit-box-shadow: var(--elevation-3d-active);
+    -moz-box-shadow: var(--elevation-3d-active);
+    box-shadow: var(--elevation-3d-active);
 }
 
 .generate-btn:disabled {
@@ -104,13 +104,13 @@
 }
 
 .reset-btn {
-    background-color: #f44336;
-    color: white;
+    background-color: var(--color-danger-strong);
+    color: var(--color-text-inverse);
     border: none;
     padding: 10px 20px;
     font-size: 16px;
     cursor: pointer;
-    border-radius: 5px;
+    border-radius: var(--radius-sm);
     transition: background-color 0.3s;
     max-width: 120px;
     margin: 0 auto;
@@ -118,12 +118,12 @@
 }
 
 .text-words {
-    font-family: "Anonymous Pro", monospace;
+    font-family: var(--font-mono);
     font-weight: 400;
     font-style: normal;
     font-size: 14px;
     margin: 1rem 0;
-    color: #333;
+    color: var(--color-text-body);
 }
 
 @keyframes gradientRotation {
@@ -171,8 +171,8 @@
 .proteins-list {
     margin-top: 20px;
     padding: 15px;
-    background-color: #f5f5f5;
-    border-radius: 5px;
+    background-color: var(--color-surface-sunken);
+    border-radius: var(--radius-sm);
 }
 
 .proteins-list ul {
@@ -182,12 +182,12 @@
 
 .proteins-list li {
     padding: 5px 0;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--color-border);
 }
 
 .proteins-list h3 {
     margin-bottom: 10px;
-    color: #333;
+    color: var(--color-text-body);
 }
 
 /* Keep the same CSS content, just rename the file */

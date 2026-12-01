@@ -1,0 +1,32 @@
+{
+  "name": "LinkButton",
+  "tier": "atom",
+  "status": "active",
+  "figma": null,
+  "code": {
+    "component": "src/components/LinkButton/LinkButton.tsx",
+    "styles": "src/components/LinkButton/LinkButton.css",
+    "rootClass": ".link-button"
+  },
+  "props": {
+    "text": "string — requerido",
+    "icon": "ReactNode — requerido por tipo, admite null en runtime",
+    "to": "string — ruta interna (react-router Link)",
+    "href": "string — URL externa (ancla <a>); si se pasa, ignora `to`",
+    "target": "_blank | _self | _parent | _top",
+    "rel": "string — forzado a noopener noreferrer cuando target=_blank",
+    "className": "string"
+  },
+  "states": ["default", "hover"],
+  "tokens": {
+    "background": "#fbd570 → color-action-secondary",
+    "backgroundHover": "#f5c94d → color-action-secondary-hover",
+    "text": "var(--main-text-color) → #242424",
+    "border": "2px solid var(--main-text-color)",
+    "radius": "10px → radius-lg",
+    "shadow": "0 4px 4px #0003 → elevation-cta",
+    "fontWeight": "700"
+  },
+  "usedIn": ["src/views/Home/Home.tsx", "src/views/Shopping/Shopping.tsx", "src/views/MenuComposer/MenuComposer.tsx"],
+  "related": ["Button"]
+}

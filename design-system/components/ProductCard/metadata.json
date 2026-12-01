@@ -1,0 +1,25 @@
+{
+  "name": "ProductCard",
+  "tier": "molecule",
+  "status": "css-pattern-only",
+  "figma": null,
+  "code": {
+    "component": null,
+    "styles": "src/views/Shopping/Shopping.css + src/views/MenuComposer/MenuComposer.css (duplicado) + variante en Carousel.css",
+    "rootClass": ".product-card"
+  },
+  "props": {},
+  "states": ["default", "hover (solo variante carrusel)", "generating (pulse)"],
+  "tokens": {
+    "background": "#ffffff → color-surface-card",
+    "radius": "8px → radius-md",
+    "padding": "20px / 1rem (⚠️ difiere por vista)",
+    "shadow": "0 2px 4px rgba(0,0,0,0.1) → elevation-1",
+    "image": "height 200px, radius 4px, object-fit cover",
+    "layout": "grid auto-fit minmax(300px, 1fr), gap 2rem, max-width 1200px"
+  },
+  "slots": ["product-tag (badge circular de nutriente, absolute top-left 36px)", "img", "h3 título", "nutrition-table", "meal-tags"],
+  "usedIn": ["src/views/Shopping/Shopping.tsx", "src/views/MenuComposer/MenuComposer.tsx", "src/components/Carousel/Carousel.tsx (.carousel-product)"],
+  "notes": "El patrón más repetido del producto y no existe como componente React — candidato claro a extraer",
+  "related": ["Table", "Carousel"]
+}

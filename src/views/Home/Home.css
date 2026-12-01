@@ -8,7 +8,7 @@
 }
 
 .welcome-title {
-    font-family: "Cooper", sans-serif;
+    font-family: var(--font-display);
     font-size: 70px;
     font-weight: 700;
     line-height: 75px;
@@ -33,9 +33,9 @@
 .welcome-tag {
     grid-column-gap: 20px;
     grid-row-gap: 20px;
-    border: 2px dashed #c1befa;
-    background-color: #efebfd;
-    border-radius: 50px;
+    border: 2px dashed var(--color-accent-tag-border);
+    background-color: var(--color-accent-tag-bg);
+    border-radius: var(--radius-tag);
     justify-content: center;
     align-items: center;
     height: 50px;
@@ -44,11 +44,11 @@
     padding: 6px 20px;
     display: inline-flex;
     gap: 10px;
-    box-shadow: 0 4px 8px #423ac524
+    box-shadow: var(--elevation-tinted)
 }
 
 .welcome-tag svg {
-    color: #3d3a79;
+    color: var(--color-accent-tag-text);
     font-size: 20px;
 }
 
@@ -58,7 +58,7 @@
     justify-content: flex-start;
     align-items: center;
     display: flex;
-    color: #3d3a79;
+    color: var(--color-accent-tag-text);
     font-weight: 600;
 }
 
@@ -110,8 +110,8 @@
 }
 
 .products-section h2 {
-    font-family: "Cooper", sans-serif;
-    color: #333;
+    font-family: var(--font-display);
+    color: var(--color-text-body);
     font-size: 2rem;
     text-align: center;
     margin-bottom: 2rem;
@@ -135,10 +135,10 @@
 
 .carousel-product {
     flex: 0 0 calc(25% - 1.5rem);
-    background: white;
-    border-radius: 8px;
+    background: var(--color-surface-card);
+    border-radius: var(--radius-md);
     padding: 1.5rem;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--elevation-1);
     text-align: center;
     transition: transform 0.5s ease;
 }
@@ -163,12 +163,12 @@
     width: 180px;
     height: 180px;
     object-fit: cover;
-    border-radius: 4px;
+    border-radius: var(--radius-xs);
     margin-bottom: 1rem;
 }
 
 .carousel-product h3 {
-    color: #333;
+    color: var(--color-text-body);
     margin: 0.5rem 0;
     font-size: 1.1rem;
     height: 2.4em;
@@ -182,17 +182,17 @@
     display: flex;
     justify-content: center;
     gap: 1rem;
-    color: #666;
+    color: var(--color-text-muted);
     font-size: 0.9rem;
 }
 
 .carousel-button {
     background: var(--main-text-color);
-    color: white;
+    color: var(--color-text-inverse);
     border: none;
     width: 40px;
     height: 40px;
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -242,9 +242,9 @@
     max-width: 400px;
     margin: 2rem auto;
     padding: 2rem;
-    background-color: white;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    background-color: var(--color-surface-card);
+    border-radius: var(--radius-md);
+    box-shadow: var(--elevation-1);
 }
 
 .login-container {
@@ -252,16 +252,16 @@
 }
 
 .error-message {
-    color: #dc3545;
+    color: var(--color-danger);
     text-align: center;
     margin-bottom: 1rem;
     padding: 0.5rem;
-    background-color: #f8d7da;
-    border-radius: 4px;
+    background-color: var(--color-danger-surface);
+    border-radius: var(--radius-xs);
 }
 
 .loading {
     text-align: center;
     padding: 2rem;
-    color: #666;
+    color: var(--color-text-muted);
 }

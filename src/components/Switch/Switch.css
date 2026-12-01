@@ -29,7 +29,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: #ccc;
+    background-color: var(--color-border-strong);
     transition: .4s;
 }
 
@@ -44,12 +44,12 @@
     width: 26px;
     left: 4px;
     bottom: 4px;
-    background-color: white;
+    background-color: var(--color-surface-card);
     transition: .4s;
 }
 
 input:checked+.slider {
-    background-color: #4CAF50;
+    background-color: var(--color-action-primary);
 }
 
 input:checked+.slider:before {
@@ -57,14 +57,14 @@ input:checked+.slider:before {
 }
 
 .slider.round {
-    border-radius: 34px;
+    border-radius: var(--radius-round);
 }
 
 .slider.round:before {
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
 }
 
 .switch-label {
     font-size: 1rem;
-    color: #333;
+    color: var(--color-text-body);
 }

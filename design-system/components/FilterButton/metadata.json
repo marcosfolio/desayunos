@@ -1,0 +1,30 @@
+{
+  "name": "FilterButton",
+  "tier": "atom",
+  "status": "active",
+  "figma": null,
+  "code": {
+    "component": "src/components/FilterButton/FilterButton.tsx",
+    "styles": "src/components/FilterButton/FilterButton.css",
+    "rootClass": ".filter-button",
+    "tests": "src/components/FilterButton/FilterButton.test.tsx"
+  },
+  "props": {
+    "type": "string — valor del filtro que representa",
+    "selectedType": "string — valor actualmente seleccionado (controla .active)",
+    "onClick": "(type: string) => void",
+    "children": "ReactNode — etiqueta visible"
+  },
+  "states": ["default", "hover", "active"],
+  "tokens": {
+    "border": "2px solid var(--main-text-color)",
+    "radius": "20px → radius-pill",
+    "text": "var(--main-text-color)",
+    "activeBackground": "var(--main-text-color) (fondo oscuro + texto blanco)",
+    "padding": "0.5rem 1rem (0.4rem 0.8rem ≤768px)",
+    "transition": "all 0.3s ease"
+  },
+  "usedIn": ["src/views/Shopping/Shopping.tsx", "src/views/MenuComposer/MenuComposer.tsx"],
+  "notes": ".filter-button está duplicada también en Shopping.css con los mismos valores",
+  "related": ["SelectInput"]
+}

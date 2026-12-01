@@ -1,0 +1,24 @@
+{
+  "name": "HeaderMenu",
+  "tier": "molecule",
+  "status": "active",
+  "figma": null,
+  "code": {
+    "component": "src/components/HeaderMenu/HeaderMenu.tsx",
+    "styles": "src/components/HeaderMenu/HeaderMenu.css",
+    "rootClass": ".header-menu"
+  },
+  "props": {},
+  "states": ["link default", "link hover", "link active"],
+  "tokens": {
+    "background": "#f9f9f9 → color-surface-page",
+    "font": "Plus Jakarta Sans, 14px, weight 600",
+    "shadow": "0 2px 4px rgba(0,0,0,0.1) → elevation-1",
+    "zIndex": "100 (sticky top)",
+    "linkHover": "#f0f0f0",
+    "linkActive": "fondo blanco + borde 1px #ccc"
+  },
+  "usedIn": ["src/App.tsx"],
+  "notes": "Items desde helpers/menuItems (MENU_ITEMS); embebe LoginComponent posicionado absolute arriba-derecha (z-index 101)",
+  "related": ["LoginComponent"]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "LoginComponent",
+  "tier": "molecule",
+  "status": "active",
+  "figma": null,
+  "code": {
+    "component": "src/components/LoginComponent/LoginComponent.tsx",
+    "styles": "src/components/LoginComponent/LoginComponent.css",
+    "rootClass": ".auth-section"
+  },
+  "props": {},
+  "states": ["logged-out (Google sign-in)", "loading", "error", "logged-in (avatar + dropdown)"],
+  "tokens": {
+    "card": "max-width 400px, padding 2rem, radius 8px, elevation-1",
+    "googleButton": "#fbd570 (hover #f5c846) → color-action-secondary",
+    "avatar": "40×40px, radius 50%, borde 2px #000",
+    "dropdown": "radius 8px, shadow 0 2px 8px rgba(0,0,0,0.15), z-index 1000",
+    "error": "#dc3545 sobre #f8d7da → color-danger / color-danger-surface"
+  },
+  "usedIn": ["src/components/HeaderMenu/HeaderMenu.tsx"],
+  "notes": "auth-section duplicada también en Home.css; lógica de usuario en services/userService + AuthContext",
+  "related": ["HeaderMenu"]
+}
