@@ -1,0 +1,9 @@
+[core]
+project_name = "desayunos"
+output_folder = "{project-root}/_bmad-output"
+
+[modules.core-tools]
+design_system = "src/assets/styles"
+
+[modules.method]
+repo_topology = "monorepo"

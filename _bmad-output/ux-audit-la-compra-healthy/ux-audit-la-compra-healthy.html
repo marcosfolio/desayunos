@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UX Audit — La Compra Healthy</title>
+<style>
+:root {
+    --color-text-primary: #242424;
+    --color-text-body: #333333;
+    --color-text-muted: #666666;
+    --color-text-inverse: #ffffff;
+    --color-surface-page: #f9f9f9;
+    --color-surface-card: #ffffff;
+    --color-surface-sunken: #f5f5f5;
+    --color-surface-chip: #f0f0f0;
+    --color-action-primary: #4CAF50;
+    --color-action-secondary: #fbd570;
+    --color-danger: #dc3545;
+    --color-danger-surface: #f8d7da;
+    --color-success: #28a745;
+    --color-warning: #ff9933;
+    --color-nutrient-protein: #f09c8e;
+    --color-nutrient-carbohydrate: #ceb470;
+    --color-nutrient-vegetable: #90be6d;
+    --color-nutrient-fat: #ffd166;
+    --color-accent-tag-bg: #efebfd;
+    --color-accent-tag-text: #3d3a79;
+    --color-border: #dddddd;
+    --elevation-1: 0 2px 4px rgba(0,0,0,0.1);
+    --radius-md: 8px;
+    --radius-pill: 20px;
+    --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    --font-display: 'Cooper Black', 'Cooper', serif;
+    --font-mono: 'Anonymous Pro', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--color-surface-page);
+    color: var(--color-text-body);
+    font-family: var(--font-ui);
+    line-height: 1.5;
+}
+.wrap { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+header.audit-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 1rem;
+    border-bottom: 3px solid var(--color-text-primary); padding-bottom: 1rem; margin-bottom: 1.5rem;
+}
+h1 { font-family: var(--font-display); font-size: 2.2rem; margin: 0; color: var(--color-text-primary); }
+.verdict {
+    font-weight: 700; padding: .35rem 1rem; border-radius: var(--radius-pill);
+    border: 2px solid var(--color-text-primary); background: var(--color-action-secondary);
+    color: var(--color-text-primary); font-size: 1rem;
+}
+.meta { color: var(--color-text-muted); font-size: .9rem; width: 100%; }
+.verdict-note { margin: .5rem 0 2rem; max-width: 75ch; }
+
+h2 { font-family: var(--font-display); font-size: 1.5rem; color: var(--color-text-primary); margin: 2.5rem 0 1rem; }
+
+/* Scorecard */
+.scorecard { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
+.dim {
+    background: var(--color-surface-card); border-radius: var(--radius-md); box-shadow: var(--elevation-1);
+    padding: 1rem; cursor: pointer; border: 2px solid transparent; text-align: left;
+    font-family: inherit; transition: border-color .15s;
+}
+.dim:hover { border-color: var(--color-text-primary); }
+.dim.selected { border-color: var(--color-text-primary); box-shadow: 0 0 0 2px rgba(36,36,36,.15); }
+.dim .name { font-weight: 700; font-size: .9rem; color: var(--color-text-primary); }
+.dim .score { display: inline-block; margin-top: .5rem; font-size: .8rem; font-weight: 700; padding: .2rem .7rem; border-radius: var(--radius-pill); }
+.score.Adequate { background: var(--color-nutrient-vegetable); color: var(--color-text-primary); }
+.score.Friction { background: var(--color-nutrient-fat); color: var(--color-text-primary); }
+.score.Broken { background: var(--color-danger); color: var(--color-text-inverse); }
+.score.Strong { background: var(--color-success); color: var(--color-text-inverse); }
+.dim .blurb { font-size: .8rem; color: var(--color-text-muted); margin-top: .5rem; }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.filters button {
+    border: 2px solid var(--color-text-primary); border-radius: var(--radius-pill);
+    background: none; color: var(--color-text-primary); font-weight: 600;
+    padding: .35rem 1rem; cursor: pointer; font-family: inherit; font-size: .85rem;
+}
+.filters button.active { background: var(--color-text-primary); color: var(--color-text-inverse); }
+.count { color: var(--color-text-muted); font-size: .85rem; align-self: center; }
+
+/* Findings */
+.finding {
+    background: var(--color-surface-card); border-radius: var(--radius-md); box-shadow: var(--elevation-1);
+    padding: 1rem 1.25rem; margin-bottom: .75rem; border-left: 5px solid var(--color-border);
+}
+.finding.sev-alto { border-left-color: var(--color-danger); }
+.finding.sev-medio { border-left-color: var(--color-warning); }
+.finding.sev-bajo { border-left-color: var(--color-border); }
+.finding .tags { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .35rem; }
+.tag { font-size: .72rem; font-weight: 700; padding: .1rem .55rem; border-radius: var(--radius-pill); background: var(--color-surface-chip); color: var(--color-text-muted); }
+.tag.sev-alto { background: var(--color-danger-surface); color: var(--color-danger); }
+.tag.sev-medio { background: #fff3e0; color: #b36a00; }
+.tag.sev-bajo { background: var(--color-surface-chip); color: var(--color-text-muted); }
+.finding .title { font-weight: 600; color: var(--color-text-primary); }
+.finding .ev { font-family: var(--font-mono); font-size: .8rem; color: var(--color-text-muted); margin-top: .25rem; }
+.finding .decision { font-size: .85rem; color: var(--color-accent-tag-text); background: var(--color-accent-tag-bg); border-radius: var(--radius-md); padding: .3rem .6rem; margin-top: .5rem; display: inline-block; }
+
+/* Remediation */
+.fixcard {
+    background: var(--color-surface-card); border-radius: var(--radius-md); box-shadow: var(--elevation-1);
+    padding: 1.25rem; margin-bottom: 1rem; border-left: 5px solid var(--color-border);
+}
+.fixcard.critical { border-left-color: var(--color-danger); }
+.fixcard.high { border-left-color: var(--color-warning); }
+.fixcard.medium { border-left-color: var(--color-nutrient-carbohydrate); }
+.fixcard.low { border-left-color: var(--color-border); }
+.fixcard .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.fixcard h3 { margin: 0; font-size: 1.05rem; color: var(--color-text-primary); }
+.fixcard .row { margin-top: .5rem; font-size: .9rem; }
+.fixcard .lbl { font-weight: 700; color: var(--color-text-primary); }
+.fixcard code { font-family: var(--font-mono); font-size: .82rem; background: var(--color-surface-sunken); padding: .1rem .35rem; border-radius: 4px; }
+.copybtn {
+    border: 2px solid var(--color-text-primary); border-radius: var(--radius-md);
+    background: var(--color-action-secondary); color: var(--color-text-primary);
+    font-weight: 700; font-size: .78rem; padding: .35rem .8rem; cursor: pointer;
+    font-family: inherit; white-space: nowrap;
+}
+.copybtn:hover { background: #f5c94d; }
+.copybtn:focus-visible, .dim:focus-visible, .filters button:focus-visible {
+    outline: none; box-shadow: 0 0 0 3px rgba(36,36,36,.3);
+}
+.sevgroup { font-family: var(--font-display); font-size: 1.1rem; color: var(--color-text-primary); margin: 1.75rem 0 .75rem; }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--color-border); color: var(--color-text-muted); font-size: .85rem; }
+@media (max-width: 640px) { h1 { font-size: 1.6rem; } .fixcard .head { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="audit-head">
+    <h1>UX Audit — La Compra Healthy</h1>
+    <span class="verdict">Veredicto: Friction</span>
+    <div class="meta">2026-12-03 · Auditoría de la app existente con la lente del PRD (UJ-1: idea → compra semanal → menús diarios) · Juez: el creador · Accesibilidad: sentido común, no WCAG formal</div>
+</header>
+
+<p class="verdict-note">Vista a vista la app es usable y tiene identidad propia, pero contra el PRD: la promesa central (compra semanal → menús) no existe en la UI, el único flujo de escritura termina en pantalla en blanco, y el dato estrella (calorías del día) está mal calculado. Todo lo grave son fixes acotados, no rediseños.</p>
+
+<h2>Scorecard por dimensión</h2>
+<p style="color:var(--color-text-muted);font-size:.85rem;margin-top:-.5rem">Clica una dimensión para filtrar sus hallazgos.</p>
+<div class="scorecard" id="scorecard"></div>
+
+<h2>Hallazgos</h2>
+<div class="filters" id="sevFilters"></div>
+<div class="count" id="findCount"></div>
+<div id="findings"></div>
+
+<h2>Remediation backlog</h2>
+<div id="fixes"></div>
+
+<footer>
+    Doc fuente: <code>ux-audit-la-compra-healthy.md</code> · Revisión de rubrica: <code>review-rubric.md</code> ·
+    Evidencia: código real de <code>src/</code>, <code>design-system/</code>, brief y PRD en <code>_bmad-output/</code>.
+</footer>
+</div>
+
+<script>
+const DIMS = [
+    { id:'usability', name:'Usabilidad y claridad', score:'Friction', blurb:'Journey partido en dos vistas; faltan merienda y total correcto' },
+    { id:'craft', name:'Jerarquía visual y craft', score:'Adequate', blurb:'Identidad real; deriva por duplicación y semáforo roto' },
+    { id:'states', name:'Estados y edge cases', score:'Friction', blurb:'Success path roto; sin empty states; errores desnudos' },
+    { id:'a11y', name:'Accesibilidad y teclado', score:'Friction', blurb:'Foco invisible; lang erróneo; ARIA ausente' },
+    { id:'responsive', name:'Responsive', score:'Friction', blurb:'Grids aguantan; header sin estrategia móvil' },
+    { id:'consistency', name:'Consistencia', score:'Friction', blurb:'Duplicados divergiendo; mezcla EN/ES' },
+];
+
+const FINDINGS = [
+    { id:'U1', dim:'usability', sev:'alto', title:'El journey UJ-1 está partido: /shopping (catálogo) y /menu-composer (generador) no se conectan; no existe la "compra semanal" que los une.', ev:'Shopping.tsx, MenuComposer.tsx' },
+    { id:'U2', dim:'usability', sev:'alto', title:'Cuatro comidas, no cinco: falta la merienda (snack de media tarde). El catálogo ya trae typeOfMeal: merienda — solo falta renderizarla.', ev:'MenuComposer.tsx:443-504, data/products.ts', decision:'Creador: "almuerzo" = snack de media mañana, intencionado.' },
+    { id:'U3', dim:'usability', sev:'alto', title:'El "Total del día" miente: suma solo desayuno+comida+cena y omite el almuerzo.', ev:'MenuComposer.tsx:305-319' },
+    { id:'U4', dim:'usability', sev:'bajo', title:'MenuGenerator promete "Genera tu menú" y entrega una frase aleatoria — ajustar la expectativa de copy.', ev:'MenuGenerator.tsx, Home.tsx:31', decision:'Creador: pieza de identidad, se queda.' },
+    { id:'U5', dim:'usability', sev:'bajo', title:'Selector de objetivo (perder/energía): regenera las 4 comidas sin aviso al cambiar. PRD a actualizar para reflejar que ya existe.', ev:'MenuComposer.tsx:28,37-43, Home.tsx:29', decision:'Creador: se queda; PRD a actualizar.' },
+    { id:'U6', dim:'usability', sev:'medio', title:'Nav "¿Cómo comer?" lleva a una página titulada "Food & Portions" en inglés.', ev:'menuItems.ts:18-22, FoodAndPortions.tsx:87' },
+    { id:'U7', dim:'usability', sev:'medio', title:'Raciones opacas: multiplicadores fijos sobre 100g; la verdura cuenta ×1.8 sin gramos declarados.', ev:'MenuComposer.tsx:225-319,404-411' },
+    { id:'U8', dim:'usability', sev:'medio', title:'Enlaces a Mercadona/Amazon hardcodeados, posiblemente caducados (lo reconoce el PRD).', ev:'data/products.ts, Shopping.tsx:166-172' },
+    { id:'V1', dim:'craft', sev:'medio', title:'product-card duplicado (~120 líneas) entre vistas y ya divergiendo.', ev:'Shopping.css:26-49, MenuComposer.css:64-97' },
+    { id:'V2', dim:'craft', sev:'alto', title:'Semáforo nutricional roto en el composer: tr.danger no pinta nada ahí; warning es rojo en Table.css y naranja en Shopping.css.', ev:'Table.css:42-48, Shopping.css:123-133' },
+    { id:'V3', dim:'craft', sev:'bajo', title:'MenuGenerator es la voz lúdica de la casa; vigilar que no eclipse el CTA real del hero.', ev:'MenuGenerator.css:14-104', decision:'Creador: pieza de identidad, se queda.' },
+    { id:'V4', dim:'craft', sev:'bajo', title:'Logo y título del header ciclan color cada 10s (incluido rojo danger) en header sticky.', ev:'HeaderMenu.css:92-123' },
+    { id:'V5', dim:'craft', sev:'bajo', title:'CSS muerto y legacy: .carousel-* huérfano, slideIn sin uso, filter:dropshadow, -webkit-box-shadow, Anonymous Pro sin importar.', ev:'Home.css:120-239, MenuGenerator.css:80,171-191' },
+    { id:'V6', dim:'craft', sev:'bajo', title:'Detalles catalogados: doble amarillo hover, radios 4/5px, dos familias de breakpoints, espaciado en literales.', ev:'design-system/system/gaps.md' },
+    { id:'S1', dim:'states', sev:'alto', title:'navigate("/shop") → ruta inexistente: pantalla en blanco tras subir producto. El único flujo de escritura termina roto.', ev:'UploadProduct.tsx:114' },
+    { id:'S2', dim:'states', sev:'alto', title:'El producto subido nunca aparece en las vistas (leen catálogo local; solo FoodAndPortions lee Firestore).', ev:'products.ts vs FoodAndPortions.tsx' },
+    { id:'S3', dim:'states', sev:'medio', title:'Sin empty states: filtro sin resultados = grid en blanco; Firestore vacío = 3 tablas con solo cabecera.', ev:'Shopping.tsx:143, FoodAndPortions.tsx:89-96' },
+    { id:'S4', dim:'states', sev:'medio', title:'Loading/error de FoodAndPortions son <div> desnudos en inglés; item.grams no existe en el tipo (probable "undefinedg").', ev:'FoodAndPortions.tsx:44,76-77' },
+    { id:'S5', dim:'states', sev:'bajo', title:'typeOfMeal marcado * pero sin validar; Home muta el array importado products.', ev:'UploadProduct.tsx:182, Home.tsx:18' },
+    { id:'A1', dim:'a11y', sev:'alto', title:'Sin foco visible en toda la app: solo dos selects tienen :focus y hacen outline:none.', ev:'Shopping.css:220-223, SelectInput.css:10-13' },
+    { id:'A2', dim:'a11y', sev:'medio', title:'lang="en" en index.html con todo el contenido en español.', ev:'public/index.html' },
+    { id:'A3', dim:'a11y', sev:'medio', title:'Tablas de FoodAndPortions maquetadas con divs sin semántica de tabla.', ev:'FoodAndPortions.tsx:33-49' },
+    { id:'A4', dim:'a11y', sev:'medio', title:'Estado interactivo sin ARIA: FilterButton sin aria-pressed, dropdown sin aria-expanded ni Escape/outside-close, carrusel de divs.', ev:'FilterButton.tsx, LoginComponent.tsx:103-141' },
+    { id:'A5', dim:'a11y', sev:'bajo', title:'product-tag comunica el tipo solo por color + icono blanco sobre pastel (bajo contraste).', ev:'Shopping.tsx:145-150, MenuComposer.css:87-122' },
+    { id:'A6', dim:'a11y', sev:'bajo', title:'Animaciones infinitas sin prefers-reduced-motion (colorChange, rotate, pulse, gradient).', ev:'HeaderMenu.css:94-123, MenuComposer.css:139-169' },
+    { id:'A7', dim:'a11y', sev:'ok', title:'Lo que sí está bien: alt reales, labels con htmlFor, botones y selects nativos, <table> real.', ev:'UploadProduct.tsx, Table.tsx' },
+    { id:'R1', dim:'responsive', sev:'alto', title:'Header sin estrategia móvil: logo y login en absolute se solapan con el menú centrado; sin hamburguesa ni wrap.', ev:'HeaderMenu.css:45-50,82-90' },
+    { id:'R2', dim:'responsive', sev:'bajo', title:'Dos familias de breakpoints conviviendo (576/992/1200 vs 480/600/768/1024).', ev:'Home.css:65-231, gaps.md' },
+    { id:'C1', dim:'consistency', sev:'medio', title:'Deriva entre vistas por duplicación de product-card/tag/nutrition-table.', ev:'Shopping.css vs MenuComposer.css' },
+    { id:'C2', dim:'consistency', sev:'medio', title:'Mezcla EN/ES: "Food & Portions", "Available Proteins:", "Portion Size", "Loading...", alt="Preview".', ev:'FoodAndPortions.tsx, UploadProduct.tsx:146' },
+    { id:'C3', dim:'consistency', sev:'bajo', title:'Tono inconsistente: "a comeeeeer"/"Ohhhhhh rico rico" vs tono neutro del resto.', ev:'MenuGenerator.tsx:15,34,67' },
+    { id:'C4', dim:'consistency', sev:'bajo', title:'87 tokens consumidos pero espaciado y algún color aún en literales.', ev:'tokens.css, gaps.md' },
+];
+
+const FIXES = [
+    { id:'FIX-1', group:'Critical', title:'El flujo de subida termina en pantalla en blanco', target:'src/views/UploadProduct/UploadProduct.tsx:114', fix:'navigate("/shop") → navigate("/shopping") + confirmación visible de éxito; decidir dónde debería ser visible el producto subido.', verify:'Tras subir un producto, el usuario aterriza en una ruta existente y ve confirmación.' },
+    { id:'FIX-2', group:'Critical', title:'Total del día incompleto + merienda ausente', target:'src/views/MenuComposer/MenuComposer.tsx', fix:'Incluir snackMenu en calculateTotalDayNutrition; añadir sección Merienda reutilizando el patrón existente (los datos ya traen typeOfMeal: merienda).', verify:'El total del día = suma de las 5 comidas; la merienda genera ítems.' },
+    { id:'FIX-3', group:'High', title:'Semáforo nutricional inconsistente/invisible en el composer', target:'Table.css, Shopping.css, MenuComposer.css', fix:'Una sola definición de tr.success/.warning/.danger en Table.css (warning naranja, danger rojo); borrar reglas divergentes de vistas.', verify:'Azúcares >5g se ve rojo en Shopping y Composer; warning naranja en ambas.' },
+    { id:'FIX-4', group:'High', title:'Sin estados vacíos ni errores estilados', target:'Shopping.tsx, FoodAndPortions.tsx, App.tsx', fix:'Empty states en grid y tablas; loading estilado; errores con .error-message en español; resolver item.grams ausente del tipo.', verify:'Filtro sin resultados muestra aviso; error de Firestore muestra mensaje estilado.' },
+    { id:'FIX-5', group:'High', title:'Conectar el journey compra → menú (preparación E02/E03)', target:'Shopping.tsx, MenuComposer.tsx, HeaderMenu', fix:'CTA cruzado entre catálogo y compositor; anotar en UX el badge "habría que comprarlo" (INV-2) y la propuesta semanal.', verify:'Desde cada vista hay camino evidente a la otra mitad del journey.' },
+    { id:'FIX-6', group:'Medium', title:'Foco de teclado invisible + a11y básica', target:'styles globales, FilterButton, LoginComponent, Carousel, index.html', fix:':focus-visible global (patrón sort-select), lang="es", aria-pressed en filtros, aria-expanded + Escape/outside-close en dropdown, prefers-reduced-motion.', verify:'Tab por toda la app muestra foco en cada interactivo.' },
+    { id:'FIX-7', group:'Medium', title:'Header sin estrategia móvil', target:'src/components/HeaderMenu/HeaderMenu.css', fix:'Media query <768px: wrap del menú o hamburguesa; logo/login dejan de solapar.', verify:'A 375px el header no colisiona.' },
+    { id:'FIX-8', group:'Medium', title:'product-card duplicado divergiendo', target:'Shopping.css + MenuComposer.css', fix:'Extraer a src/components/ProductCard/ una sola implementación con variantes (ya hay ficha en design-system/).', verify:'Una sola fuente de verdad; ambas vistas renderizan igual.' },
+    { id:'FIX-9', group:'Low', title:'Español everywhere', target:'FoodAndPortions.tsx, UploadProduct.tsx', fix:'Título y textos al español; alt="Preview" → español.', verify:'Sin copy en inglés en producto español.' },
+    { id:'FIX-10', group:'Low', title:'Limpieza de CSS muerto', target:'Home.css, MenuGenerator.css, MenuComposer.css', fix:'Borrar slideIn, .carousel-* huérfano, .proteins-list/.container sin objetivo, filter:dropshadow; unificar amarillo hover y radios 4/5.', verify:'Sin reglas huérfanas ni sintaxis legacy.' },
+    { id:'FIX-11', group:'Low', title:'Actualizar PRD + copy', target:'prd-la-compra-healthy.md, Home.tsx, MenuGenerator.tsx', fix:'Reflejar que el selector de objetivo ya existe; revisar hero "Pierde peso y gana energía"; el generador promete juego, no menú.', verify:'PRD alineado con la funcionalidad real.' },
+];
+
+const DIM_LABEL = Object.fromEntries(DIMS.map(d => [d.id, d.name]));
+const SEV_LABEL = { alto:'Alto', medio:'Medio', bajo:'Bajo', ok:'OK' };
+let activeDim = null, activeSev = null;
+
+const scorecard = document.getElementById('scorecard');
+DIMS.forEach(d => {
+    const b = document.createElement('button');
+    b.className = 'dim'; b.dataset.dim = d.id;
+    b.innerHTML = `<div class="name">${d.name}</div><span class="score ${d.score}">${d.score}</span><div class="blurb">${d.blurb}</div>`;
+    b.onclick = () => { activeDim = activeDim === d.id ? null : d.id; render(); };
+    scorecard.appendChild(b);
+});
+
+const sevFilters = document.getElementById('sevFilters');
+['alto','medio','bajo','ok'].forEach(s => {
+    const b = document.createElement('button');
+    b.textContent = SEV_LABEL[s]; b.dataset.sev = s;
+    b.onclick = () => { activeSev = activeSev === s ? null : s; render(); };
+    sevFilters.appendChild(b);
+});
+
+function render() {
+    document.querySelectorAll('.dim').forEach(el => el.classList.toggle('selected', el.dataset.dim === activeDim));
+    document.querySelectorAll('#sevFilters button').forEach(el => el.classList.toggle('active', el.dataset.sev === activeSev));
+    const list = FINDINGS.filter(f => (!activeDim || f.dim === activeDim) && (!activeSev || f.sev === activeSev));
+    document.getElementById('findCount').textContent = `${list.length} hallazgo${list.length === 1 ? '' : 's'}`;
+    document.getElementById('findings').innerHTML = list.map(f => `
+        <div class="finding sev-${f.sev}">
+            <div class="tags"><span class="tag">${f.id}</span><span class="tag">${DIM_LABEL[f.dim]}</span><span class="tag sev-${f.sev}">${SEV_LABEL[f.sev]}</span></div>
+            <div class="title">${f.title}</div>
+            <div class="ev">${f.ev}</div>
+            ${f.decision ? `<div class="decision">✓ ${f.decision}</div>` : ''}
+        </div>`).join('');
+}
+render();
+
+const GROUP_ORDER = ['Critical','High','Medium','Low'];
+const fixesEl = document.getElementById('fixes');
+GROUP_ORDER.forEach(g => {
+    const group = FIXES.filter(f => f.group === g);
+    if (!group.length) return;
+    fixesEl.insertAdjacentHTML('beforeend', `<div class="sevgroup">${g}</div>`);
+    group.forEach(f => {
+        const text = `${f.id} — ${f.title}\nTarget: ${f.target}\nFix: ${f.fix}\nVerification: ${f.verify}`;
+        const card = document.createElement('div');
+        card.className = `fixcard ${f.group.toLowerCase()}`;
+        card.innerHTML = `
+            <div class="head"><h3>${f.id} — ${f.title}</h3><button class="copybtn">Copiar slice</button></div>
+            <div class="row"><span class="lbl">Target:</span> <code>${f.target}</code></div>
+            <div class="row"><span class="lbl">Fix:</span> ${f.fix}</div>
+            <div class="row"><span class="lbl">Verification:</span> ${f.verify}</div>`;
+        card.querySelector('.copybtn').onclick = (e) => {
+            navigator.clipboard.writeText(text).then(() => {
+                e.target.textContent = '¡Copiado!';
+                setTimeout(() => e.target.textContent = 'Copiar slice', 1500);
+            });
+        };
+        fixesEl.appendChild(card);
+    });
+});
+</script>
+</body>
+</html>

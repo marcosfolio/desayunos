@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Compra Healthy | Brief</title>
+  <style>
+    :root { --ink:#20332c; --soft:#4d6256; --paper:#f7f7ef; --leaf:#285f40; --line:#cdd9ca; --accent:#e9bb70; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:radial-gradient(circle at 88% 4%, #e1ead8 0, transparent 32rem),var(--paper); font:16px/1.55 "Trebuchet MS",sans-serif; }
+    main { max-width:1100px; margin:0 auto; padding:60px 36px 90px; }
+    .masthead { border-bottom:2px solid var(--ink); padding-bottom:20px; display:flex; justify-content:space-between; gap:20px; align-items:end; }
+    .eyebrow, .meta, h2 { font:700 12px/1.4 "Trebuchet MS",sans-serif; text-transform:uppercase; letter-spacing:.14em; }
+    .eyebrow { color:var(--leaf); margin:0 0 10px; }
+    .meta { color:var(--soft); text-align:right; margin:0; }
+    h1 { font:700 clamp(38px,6vw,74px)/1.02 Georgia,serif; letter-spacing:-.045em; max-width:690px; margin:0; }
+    .lead { background:var(--ink); color:#f8f8ef; padding:32px 38px; margin:28px 0 38px; border-radius:2px 42px 2px 2px; }
+    .lead .eyebrow { color:var(--accent); }
+    .lead p { font:clamp(19px,2.35vw,25px)/1.5 Georgia,serif; margin:0 0 16px; }
+    .lead p:last-child { margin-bottom:0; }
+    .flow { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:38px; }
+    .flow div { border-top:3px solid var(--leaf); background:#eaf0e5; padding:18px 20px; min-height:105px; }
+    .flow b { display:block; font:700 24px/1.1 Georgia,serif; margin-bottom:8px; }
+    .flow span { font-size:13px; color:var(--soft); }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 42px; }
+    section { border-top:1px solid var(--line); padding:20px 0 24px; }
+    h2 { margin:0 0 12px; color:var(--leaf); }
+    p { margin:0 0 12px; }
+    p:last-child { margin:0; }
+    .span { grid-column:1/-1; }
+    .muted { color:var(--soft); }
+    .scope { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+    .scope b { display:block; margin-bottom:6px; }
+    .scope p { font-size:14px; }
+    .questions { background:#e9eee4; padding:28px 32px; margin-top:20px; }
+    .questions h2 { margin-bottom:16px; }
+    ul { padding-left:20px; margin:0; }
+    li { margin:0 0 10px; }
+    li:last-child { margin-bottom:0; }
+    footer { margin-top:26px; border-top:2px solid var(--ink); padding-top:14px; font-size:13px; color:var(--soft); }
+    @media (max-width:700px) {
+      main { padding:32px 20px 60px; }
+      .masthead { display:block; }
+      .meta { text-align:left; margin-top:18px; }
+      .lead { padding:26px 22px; border-radius:2px 28px 2px 2px; }
+      .flow,.grid,.scope { grid-template-columns:1fr; }
+      .flow { gap:8px; }
+      .flow div { min-height:0; }
+      .questions { padding:24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div><p class="eyebrow">Brief de producto / La Compra Healthy</p><h1>Comprar bien.<br>Comer sin complicarse.</h1></div>
+      <p class="meta">Estado: final<br>01.12.2026<br>Mercado inicial: Espa&ntilde;a</p>
+    </header>
+
+    <div class="lead">
+      <p class="eyebrow">La propuesta</p>
+      <p>Organizar una compra semanal con productos concretos de supermercados espa&ntilde;oles y, con ella, generar men&uacute;s diarios saludables, sencillos y r&aacute;pidos de preparar.</p>
+      <p>La necesidad nace de la dificultad que vive el creador al organizar la compra para elaborar sus comidas. La aplicaci&oacute;n existente ya genera men&uacute;s, pero varias vistas usan un cat&aacute;logo local. Antes de ampliar el producto hay que probar el flujo compra &rarr; men&uacute; y verificar que los datos de supermercados se puedan obtener y mantener. No se ha demostrado demanda m&aacute;s all&aacute; del caso del creador.</p>
+    </div>
+
+    <div class="flow" aria-label="Secuencia propuesta">
+      <div><span>01 / Semana</span><b>Compra</b><span>Productos concretos de supermercados espa&ntilde;oles.</span></div>
+      <div><span>02 / Cada d&iacute;a</span><b>Men&uacute;s</b><span>Desayuno, almuerzo, comida, merienda y cena con esa compra.</span></div>
+      <div><span>03 / En cada comida</span><b>Claridad</b><span>Raciones y calor&iacute;as por comida y total diario.</span></div>
+    </div>
+
+    <div class="grid">
+      <section><h2>Problema observado</h2><p>Al creador le cuesta organizar la compra semanal para preparar men&uacute;s saludables y quiere comidas f&aacute;ciles que no lleven mucho tiempo. Es evidencia personal, todav&iacute;a no de demanda general. Falta conocer c&oacute;mo lo resuelven otras personas.</p></section>
+      <section><h2>Para qui&eacute;n</h2><p>Personas en Espa&ntilde;a que quieren comer m&aacute;s sano, necesitan organizar la compra semanal y prefieren comidas sencillas. El primer usuario conocido es el propio creador; la primera versi&oacute;n no presupone objetivos deportivos ni de p&eacute;rdida de peso.</p></section>
+      <section><h2>Experiencia propuesta</h2><p>Una aplicaci&oacute;n web propone una compra semanal y, con esos productos identificables, genera cada d&iacute;a cinco comidas f&aacute;ciles y r&aacute;pidas. Muestra cantidades y calor&iacute;as por comida y por d&iacute;a, calculadas desde la raci&oacute;n consumida y no solo desde valores por 100 g.</p><p>Los criterios nutricionales, incluidos az&uacute;car y grasas saturadas, a&uacute;n deben definirse y validarse.</p></section>
+      <section><h2>Valor por comprobar</h2><p>Partir de productos concretos comprables y reutilizarlos en men&uacute;s diarios r&aacute;pidos, en vez de quedarse en ideas de recetas o alimentos gen&eacute;ricos. Falta comparar esta experiencia con las alternativas actuales y comprobar por qu&eacute; alguien cambiar&iacute;a.</p></section>
+      <section class="span"><h2>C&oacute;mo sabremos si funciona</h2><p>En una prueba con personas del p&uacute;blico objetivo, observar si convierten la compra propuesta en comidas viables de preparar, si encuentran los productos y si entienden raciones y calor&iacute;as. Registrar d&oacute;nde abandonan; acordar antes del piloto la medida de tiempo y los criterios de &eacute;xito y abandono. No hay metas num&eacute;ricas confirmadas.</p></section>
+      <section class="span"><h2>L&iacute;mites de la primera versi&oacute;n</h2>
+        <div class="scope">
+          <div><b>Dentro</b><p>Compra propuesta para una semana con productos concretos de supermercados de Espa&ntilde;a; despu&eacute;s, men&uacute;s diarios de cinco comidas sencillas con raciones y calor&iacute;as por comida y por d&iacute;a.</p></div>
+          <div><b>Por definir antes de construir</b><p>Una o varias cadenas, cantidades de compra previas a los men&uacute;s, fuente y condiciones de uso de datos, disponibilidad y mantenimiento, umbrales nutricionales y valores faltantes.</p></div>
+          <div><b>Despu&eacute;s</b><p>Objetivos cal&oacute;ricos personalizados, men&uacute;s para perder peso y opciones orientadas al deporte.</p></div>
+        </div>
+      </section>
+      <section class="span"><h2>Si funciona</h2><p class="muted">Permitir objetivos cal&oacute;ricos y enfoques para distintos estilos de vida, sin confundir un men&uacute; orientativo con asesoramiento nutricional individualizado.</p></section>
+    </div>
+
+    <aside class="questions">
+      <h2>Decisiones pendientes</h2>
+      <ul>
+        <li><b>Producto:</b> estimar las cantidades de la compra antes de concretar los men&uacute;s y gestionar sobrantes o faltantes al definir la experiencia.</li>
+        <li><b>Usuario / producto:</b> elegir una sola cadena o combinar varias al seleccionar los primeros supermercados.</li>
+        <li><b>Producto:</b> contrastar la necesidad con otras personas antes de afirmar demanda amplia.</li>
+        <li><b>Usuario:</b> identificar alternativas y razones para cambiar antes de afirmar diferenciaci&oacute;n.</li>
+        <li><b>Producto:</b> fijar medidas de utilidad y abandono antes del piloto.</li>
+        <li><b>Producto / datos:</b> verificar una fuente sostenible y permitida de productos y nutrici&oacute;n, incluidas raciones, actualizaciones y datos faltantes, antes de comprometer la integraci&oacute;n.</li>
+        <li><b>Nutrici&oacute;n:</b> fijar umbrales de az&uacute;car y grasas saturadas y validar el conjunto del men&uacute; antes de recomendarlo como saludable.</li>
+      </ul>
+    </aside>
+    <footer>Brief de orientaci&oacute;n, no especificaci&oacute;n de requisitos. Documento base: brief-la-compra-healthy.md.</footer>
+  </main>
+</body>
+</html>
