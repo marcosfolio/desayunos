@@ -51,7 +51,7 @@ interface NutritionInfo {
 
 type TypeOfMeal = 'desayuno' | 'almuerzo' | 'comida' | 'merienda' | 'cena';
 
-interface Product {
+export interface Product {
     name: string;
     image: string;
     link: string;

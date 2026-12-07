@@ -9,7 +9,7 @@ import {
     faRotate
 } from '@fortawesome/free-solid-svg-icons';
 import LinkButton from '../../components/LinkButton/LinkButton';
-import { products } from '../../data/products';
+import { products, Product } from '../../data/products';
 import './MenuComposer.css';
 import Table, { TableRow } from '../../components/Table/Table';
 import FilterButton from '../../components/FilterButton/FilterButton';
@@ -144,7 +144,7 @@ const MenuComposer = () => {
 
         // Return carbs first when goal is energia, otherwise protein first
         return goal === 'energia'
-            ? [randomCarb, randomProtein, randomVegetable].filter(Boolean)
+            ? [randomCarb, randomProtein, randomVegetable].filter((p): p is Product => p != null)
             : [randomProtein, randomVegetable].filter(Boolean);
     };
 
@@ -302,19 +302,47 @@ const MenuComposer = () => {
         });
     };
 
+    const calculateSnackNutrition = () => {
+        return snackMenu.reduce((total, product) => {
+            const multiplier =
+                product.type === 'carbohydrate' ? 0.2 :
+                    product.type === 'protein' ? 0.3 :
+                        product.type === 'vegetable' ? 1 : 0;
+
+            return {
+                energia: total.energia + (product.nutrition.energia * multiplier),
+                grasas: total.grasas + (product.nutrition.grasas * multiplier),
+                grasasSaturadas: total.grasasSaturadas + (product.nutrition.grasasSaturadas * multiplier),
+                grasasInsaturadas: total.grasasInsaturadas + (product.nutrition.grasasInsaturadas * multiplier),
+                hidratosCarbono: total.hidratosCarbono + (product.nutrition.hidratosCarbono * multiplier),
+                azucares: total.azucares + (product.nutrition.azucares * multiplier),
+                proteinas: total.proteinas + (product.nutrition.proteinas * multiplier),
+            };
+        }, {
+            energia: 0,
+            grasas: 0,
+            grasasSaturadas: 0,
+            grasasInsaturadas: 0,
+            hidratosCarbono: 0,
+            azucares: 0,
+            proteinas: 0,
+        });
+    };
+
     const calculateTotalDayNutrition = () => {
         const breakfast = calculateTotalNutrition();
+        const snack = calculateSnackNutrition();
         const lunch = calculateLunchNutrition();
         const dinner = calculateDinnerNutrition();
 
         return {
-            energia: breakfast.energia + lunch.energia + dinner.energia,
-            grasas: breakfast.grasas + lunch.grasas + dinner.grasas,
-            grasasSaturadas: breakfast.grasasSaturadas + lunch.grasasSaturadas + dinner.grasasSaturadas,
-            grasasInsaturadas: breakfast.grasasInsaturadas + lunch.grasasInsaturadas + dinner.grasasInsaturadas,
-            hidratosCarbono: breakfast.hidratosCarbono + lunch.hidratosCarbono + dinner.hidratosCarbono,
-            azucares: breakfast.azucares + lunch.azucares + dinner.azucares,
-            proteinas: breakfast.proteinas + lunch.proteinas + dinner.proteinas,
+            energia: breakfast.energia + snack.energia + lunch.energia + dinner.energia,
+            grasas: breakfast.grasas + snack.grasas + lunch.grasas + dinner.grasas,
+            grasasSaturadas: breakfast.grasasSaturadas + snack.grasasSaturadas + lunch.grasasSaturadas + dinner.grasasSaturadas,
+            grasasInsaturadas: breakfast.grasasInsaturadas + snack.grasasInsaturadas + lunch.grasasInsaturadas + dinner.grasasInsaturadas,
+            hidratosCarbono: breakfast.hidratosCarbono + snack.hidratosCarbono + lunch.hidratosCarbono + dinner.hidratosCarbono,
+            azucares: breakfast.azucares + snack.azucares + lunch.azucares + dinner.azucares,
+            proteinas: breakfast.proteinas + snack.proteinas + lunch.proteinas + dinner.proteinas,
         };
     };
 
@@ -489,13 +517,7 @@ const MenuComposer = () => {
                             <div className="calories-info">
                                 Número de calorías de este almuerzo:{' '}
                                 <span className="calories-number">
-                                    {Math.round(snackMenu.reduce((total, product) => {
-                                        const multiplier =
-                                            product.type === 'carbohydrate' ? 0.2 :
-                                                product.type === 'protein' ? 0.3 :
-                                                    product.type === 'vegetable' ? 1 : 0;
-                                        return total + (product.nutrition.energia * multiplier);
-                                    }, 0))} kcal
+                                    {Math.round(calculateSnackNutrition().energia)} kcal
                                 </span>
                             </div>
                         </>
