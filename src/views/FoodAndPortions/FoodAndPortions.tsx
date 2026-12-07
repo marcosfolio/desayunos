@@ -7,22 +7,12 @@ interface NutrientItem {
     id: string;
     name: string;
     type: 'protein' | 'carbohydrate' | 'vegetable';
+    grams?: number;
     nutrition: {
         proteinas: number;
         // ... other nutrition fields
     };
 }
-
-interface NutrientConfig {
-    type: string;
-    endpoint: string;
-}
-
-const nutrientConfigs: NutrientConfig[] = [
-    { type: 'proteins', endpoint: 'http://localhost:3001/api/proteins' },
-    { type: 'carbohydrates', endpoint: 'http://localhost:3001/api/carbohydrates' },
-    { type: 'vegetables', endpoint: 'http://localhost:3001/api/vegetables' },
-];
 
 interface NutrientTableProps {
     type: string;
@@ -41,7 +31,7 @@ const NutrientTable = ({ type, title, data }: NutrientTableProps) => (
             {data.map((item) => (
                 <div key={item.id} className="table-row">
                     <div className="column name">{item.name}</div>
-                    <div className="column grams">{item.grams}g</div>
+                    <div className="column grams">{item.grams != null ? `${item.grams}g` : '—'}</div>
                 </div>
             ))}
         </div>
