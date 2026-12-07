@@ -111,7 +111,7 @@ const UploadProduct = () => {
                 createdAt: new Date()
             });
 
-            navigate('/shop');
+            navigate('/shopping');
         } catch (err) {
             console.error('Error uploading product:', err);
             setError('Error al subir el producto');
