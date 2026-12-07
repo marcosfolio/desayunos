@@ -1,232 +1,99 @@
-# Breakfast Generator 🍳
+# La Compra Healthy 🥗🛒
 
-A fun and interactive breakfast generator built with React and TypeScript. This application helps you decide what to eat for breakfast by randomly combining proteins, carbohydrates, and fruits with a delightful animation.
+Aplicación web interactiva construida con **React** y **TypeScript** para diseñar menús saludables en segundos, calcular información nutricional diaria y facilitar una compra inteligente de alimentos.
 
-## Features
+> Nacido originalmente como `desayunos-generator`, el proyecto evolucionó para cubrir la planificación nutricional de todo el día y el catálogo de compra saludable.
 
-- 🎲 Random breakfast combination generator
-- ✨ Smooth animations
-- 🎨 Beautiful gradient text effects
-- 📱 Responsive design
-- 🔄 Reset functionality
+## Características principales
 
-## Technologies Used
+- **Generador rápido de menús (`/`):** Combinador aleatorio estilo "ruleta" de proteínas, carbohidratos y frutas, acompañado de un carrusel de productos saludables.
+- **Compositor de menús diarios (`/menu-composer`):**
+  - Genera propuestas para **Desayuno, Almuerzo, Comida y Cena**.
+  - Ajuste dinámico de porciones y alimentos según el objetivo seleccionado: **Perder peso** o **Ganar energía**.
+  - Cálculo automático de calorías y tablas nutricionales por comida y del total del día (con indicadores visuales para azúcares y grasas).
+- **La Compra Saludable (`/shopping`):**
+  - Catálogo de productos con tabla nutricional por cada 100 g.
+  - Filtrado por tipo de nutriente (*Proteínas, Vegetales, Carbohidratos, Grasas buenas*) y ordenación por calorías.
+  - Enlaces directos de compra a **Mercadona** y **Amazon**.
+- **Alimentos y porciones (`/food-and-portions`):** Listado de alimentos y raciones agrupados por macronutriente desde **Firebase Firestore**.
+- **Gestión de usuarios y subida de productos (`/upload-product`):**
+  - Inicio de sesión con **Google** mediante Firebase Authentication.
+  - Ruta protegida con formulario *drag & drop* para subir imágenes a **Firebase Storage** y registrar nuevos productos en **Firestore**.
 
-- React
-- TypeScript
-- CSS3 with animations
-- Google Fonts (Matemasie, Sacramento, Passion One)
+## Tecnologías utilizadas
 
-## Project Structure
+- **Frontend:** React 18, TypeScript, React Router v6, CSS3
+- **Iconografía y fuentes:** Font Awesome, Google Fonts y tipografías locales
+- **Backend / BaaS:** Firebase (Authentication, Cloud Firestore, Cloud Storage, Analytics)
+- **Testing:** Jest y React Testing Library (`react-scripts test`)
 
-```
+## Estructura del proyecto
+
+```text
 src/
-├── components/          # Reusable UI components
-│   ├── Button/         # Button component and tests
-│   └── HeaderMenu/     # Navigation menu component
-├── hooks/              # Custom React hooks
-│   ├── useFetch.ts     # Data fetching hook
-│   └── useFetch.test.ts
-├── views/              # Page components
+├── assets/             # Imágenes de productos, fuentes y estilos globales
+├── components/         # Componentes reutilizables de UI
+│   ├── Button/
+│   ├── Carousel/
+│   ├── FilterButton/
+│   ├── HeaderMenu/
+│   ├── LinkButton/
+│   ├── LoginComponent/
+│   ├── MenuGenerator/
+│   ├── SelectInput/
+│   ├── Switch/
+│   └── Table/
+├── config/
+│   └── firebase.ts     # Configuración e inicialización de Firebase
+├── context/
+│   └── AuthContext.tsx # Contexto global de autenticación
+├── data/
+│   └── products.ts     # Catálogo estático de productos e info nutricional
+├── helpers/            # Utilidades de navegación y generación de frases/menús
+├── hooks/              # Custom hooks (ej. useFetch) y sus tests
+├── services/
+│   └── userService.ts  # Operaciones de usuarios en Firestore
+├── views/              # Vistas principales de la aplicación
 │   ├── Home/
-│   ├── Food/
 │   ├── MenuComposer/
-│   └── Shopping/
-├── db/                 # Database setup and migrations
-│   ├── initDb.ts      # Database initialization
-│   └── schema.sql     # Database schema
-├── server.ts          # Express backend server
-├── App.tsx            # Main application component
-└── index.tsx          # Application entry point
+│   ├── Shopping/
+│   ├── FoodAndPortions/
+│   └── UploadProduct/
+├── App.tsx             # Definición de rutas (públicas y protegidas)
+└── index.tsx           # Punto de entrada de la aplicación
 ```
 
-## Environment Variables
+## Instalación y puesta en marcha
 
-Create a `.env` file in the root directory:
-
-```bash
-# Server Configuration
-PORT=3001
-
-# Database
-DB_PATH=./database.sqlite
-
-# Frontend
-REACT_APP_API_URL=http://localhost:3001
-
-# Development
-NODE_ENV=development
-```
-
-Note: Never commit `.env` file to version control. A `.env.example` file is provided as a template.
-
-## Quick Start
-
-1. Clone the repository:
+1. **Clonar el repositorio:**
    ```bash
-   git clone https://github.com/your-username/desayunos-generator.git
+   git clone https://github.com/marcosfolio/desayunos.git
+   cd desayunos
    ```
 
-2. Install dependencies:
+2. **Instalar dependencias:**
    ```bash
-   npm i
+   npm install
    ```
 
-3. Initialize the database:
+3. **Iniciar el servidor de desarrollo:**
    ```bash
-   npm run init-db
-   ```
-
-4. Start the backend server:
-    ```bash
-   npm run dev
-   ```
-
-5. Start the frontend development server:
-    ```bash
    npm start
    ```
+   La aplicación estará disponible en `http://localhost:3000`.
 
-6. Open your browser and visit:
-   ```bash
-   http://localhost:3000
-   ```
+## Scripts disponibles
 
-## Available Scripts
+- `npm start` — Inicia la aplicación en modo desarrollo (`http://localhost:3000`).
+- `npm test` — Ejecuta la suite de tests interactiva con Jest y React Testing Library.
+- `npm run build` — Genera la compilación optimizada para producción en la carpeta `build/`.
 
-- `npm start` - Runs the app in development mode
-- `npm test` - Launches the test runner
-- `npm run build` - Builds the app for production
-- `npm run eject` - Ejects from Create React App
+## Notas sobre los datos
 
-## API Endpoints
+Actualmente conviven dos fuentes de datos en la aplicación:
+- **Catálogo local (`src/data/products.ts`):** Alimenta las vistas de *Inicio*, *Compositor de menús* y *La Compra Saludable*.
+- **Firebase (`src/config/firebase.ts`):** Gestiona la autenticación con Google, los perfiles de usuario, la vista de *Alimentos y porciones* y la subida de nuevos productos.
 
-- `GET /api/proteins` - Get all proteins
-- `POST /api/proteins` - Add a new protein
-- `PUT /api/proteins/:id` - Update a protein
-- `DELETE /api/proteins/:id` - Delete a protein
+## Licencia
 
-## Custom Hooks
-
-### useFetch
-
-A custom hook for handling API requests:
-
-```ts
-const { data, loading, error } = useFetch<Protein[]>('http://localhost:3001/api/proteins');
-```
-## Testing
-
-Our testing strategy includes:
-
-### Component Tests
-- Visual and interaction testing of UI components
-- Navigation and routing tests
-- Accessibility testing (keyboard navigation)
-
-### Hook Tests
-- Custom hooks testing with @testing-library/react
-- API integration testing with mocked fetch
-
-### Unit Tests
-- Database operations
-- API endpoints
-- Utility functions
-
-### Test Examples
-```typescript
-// Component test
-it('renders navigation links', () => {
-    render(<HeaderMenu />);
-    expect(screen.getByText('Home')).toBeInTheDocument();
-});
-
-// Hook test
-it('handles API data fetching', async () => {
-    const { result } = renderHook(() => useFetch<Protein[]>('/api/proteins'));
-    await waitFor(() => expect(result.current.loading).toBe(false));
-});
-```
-
-Run the test suite:
-
-```bash
-npm test
-```
-
-Run tests with coverage:
-
-```bash
-npm test -- --coverage
-```
-
-## Development
-
-- Frontend runs on port 3000
-- Backend API runs on port 3001
-- SQLite database is stored in `database.sqlite`
-
-## Troubleshooting
-
-### Database Issues
-
-**Error: Database file not found**
-```bash
-# Ensure database is initialized
-npm run init-db
-
-# Check database file exists
-ls database.sqlite
-```
-
-**Error: SQLITE_BUSY: database is locked**
-```bash
-# Stop all running processes and restart the server
-npm run dev
-```
-
-### API Connection Issues
-
-**Error: Failed to fetch proteins**
-- Verify backend is running on port 3001
-- Check browser console for CORS errors
-- Ensure database has proteins table: `npm run init-db`
-
-### Frontend Development
-
-**Error: Module not found**
-```bash
-# Clear node modules and reinstall
-rm -rf node_modules
-npm install
-```
-
-**Warning: React Router warnings**
-- Update to latest dependencies: `npm update`
-- Clear browser cache and reload
-
-## Technologies
-
-- React
-- TypeScript
-- Express
-- SQLite
-- React Router
-- Testing Library
-
-## Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Acknowledgments
-
-- Inspired by healthy breakfast combinations
-- Built with ❤️ using React and TypeScript
+Distribuido bajo la licencia MIT.
